@@ -4,13 +4,14 @@ from openai import OpenAI
 import argparse
 
 
-parser = argparse.ArgumentParser(description="Chatbot")
-parser.add_argument("user_prompt", type=str, help="User prompt")
-args = parser.parse_args()
-
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Chatbot")
+    parser.add_argument("user_prompt", type=str, help="User prompt")
+    args = parser.parse_args()
+
+
     load_dotenv()
 
     api_key = os.environ.get("OPENROUTER_API_KEY")
