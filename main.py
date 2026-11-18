@@ -40,9 +40,8 @@ def main():
         print(f"User prompt: {args.user_prompt}")
         print(f"Prompt tokens: {response.usage.prompt_tokens}")
         print(f"Response tokens: {response.usage.completion_tokens}")
-        print("Response:")
-        print(response.choices[0].message.content)
-    
+     
+    print("Response:")
     print(response.choices[0].message.content)
 
 if __name__ == "__main__":
