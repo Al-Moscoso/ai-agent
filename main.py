@@ -35,12 +35,6 @@ def main():
         model="openrouter/free",
         messages=messages,
     )
-<<<<<<< HEAD
-    print(f"User prompt:  {args.user_prompt}.")
-    print(f"Prompt tokens: {response.usage.prompt_tokens}")
-    print(f"Response tokens: {response.usage.completion_tokens}")
-    print("Response:")
-=======
 
     if args.verbose:
         print(f"User prompt: {args.user_prompt}")
@@ -49,7 +43,6 @@ def main():
         print("Response:")
         print(response.choices[0].message.content)
     
->>>>>>> 60987f3 (6: verbose output)
     print(response.choices[0].message.content)
 
 if __name__ == "__main__":
