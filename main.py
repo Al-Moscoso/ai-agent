@@ -21,7 +21,7 @@ def main():
     load_dotenv()
 
     api_key = os.environ.get("OPENROUTER_API_KEY")
-    if api_key == None:
+    if not api_key:
         raise RuntimeError("Key is none")
 
 
