@@ -44,19 +44,40 @@ def main():
         tools=available_functions,
     )
 
-    if args.verbose:
-        print(f"User prompt: {args.user_prompt}")
-        print(f"Prompt tokens: {response.usage.prompt_tokens}")
-        print(f"Response tokens: {response.usage.completion_tokens}")
+    # if args.verbose:
+    #     print(f"User prompt: {args.user_prompt}")
+    #     print(f"Prompt tokens: {response.usage.prompt_tokens}")
+    #     print(f"Response tokens: {response.usage.completion_tokens}")
      
-    print("Response:")
-    print(response.choices[0].message.content)
+    # print("Response:")
+    # print(response.choices[0].message.content)
+
+    # message = response.choices[0].message
+    # if message.tool_calls:
+    #     for tool_call in message.tool_calls:
+    #         function_args = json.loads(tool_call.function.arguments or "{}")
+    #         print(f"Calling function: {tool_call.function.name}({function_args})")
+
+    if not response.usage:
+        raise RuntimeError("API response appears to be malformed")
+
+    if args.verbose:
+        print("Prompt tokens:", response.usage.prompt_tokens)
+        print("Response tokens:", response.usage.completion_tokens)
 
     message = response.choices[0].message
-    if message.tool_calls:
-        for tool_call in message.tool_calls:
-            function_args = json.loads(tool_call.function.arguments or "{}")
-            print(f"Calling function: {tool_call.function.name}({function_args})")
+    if not message.tool_calls:
+        print("Response:")
+        print(message.content)
+        return
+
+    for tool_call in message.tool_calls:
+        if tool_call.type != "function":
+            continue
+        function_args = json.loads(tool_call.function.arguments or "{}")
+        print(f"Calling function: {tool_call.function.name}({function_args})")
+
+
 
 if __name__ == "__main__":
     main()
