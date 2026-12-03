@@ -1,6 +1,43 @@
 import os
 import config
 
+schema_get_file_content = {
+    "type": "function",
+    "function": {
+        "name": "get_file_content",
+        "description": "Gets the content of a file",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "Path to the file to get the content of a file, relative to the working directory",
+                },
+            },
+        },
+    },
+}
+
+
+# schema_get_file_content = {
+#     "type": "function",
+#     "function": {
+#         "name": "get_file_content",
+#         "description": "Retrieves the content (at most {MAX_CHARS} characters) of a specified file within the working directory",
+#         "parameters": {
+#             "type": "object",
+#             "properties": {
+#                 "file_path": {
+#                     "type": "string",
+#                     "description": "Path to the file to read, relative to the working directory",
+#                 },
+#             },
+#             "required": ["file_path"],
+#         },
+#     },
+# }
+
+
 def get_file_content(working_directory: str, file_path: str) -> str:
     try:
         abs_working_dir = os.path.abspath(working_directory)
