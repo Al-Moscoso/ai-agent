@@ -25,7 +25,9 @@ def main():
 
     ]
 
-
+    if args.verbose:
+        print(f"User prompt: {args.user_prompt}\n")
+        
     load_dotenv()
 
     api_key = os.environ.get("OPENROUTER_API_KEY")
@@ -75,9 +77,9 @@ def main():
 
     message = response.choices[0].message
 
-    result_message = call_function(message.tool_calls[0], args.verbose)
-    if not result_message['content']:
-        raise Exception("No content in result message")
+    # result_message = call_function(message.tool_calls[0], args.verbose)
+    # if not result_message['content']:
+    #     raise Exception("No content in result message")
     if not message.tool_calls:
         print("Response:")
         print(message.content)
@@ -86,7 +88,10 @@ def main():
     for tool_call in message.tool_calls:
         if tool_call.type != "function":
             continue
-        function_args = json.loads(tool_call.function.arguments or "{}")
+        #function_args = json.loads(tool_call.function.arguments or "{}")
+        result_message = call_function(tool_call, args.verbose)
+        if not result_message['content']:
+            raise Exception("No content in result message")
         #print(f"Calling function: {tool_call.function.name}({function_args})")
         if args.verbose:
              print(f"-> {result_message['content']}")
