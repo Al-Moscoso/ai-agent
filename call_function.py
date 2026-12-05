@@ -25,7 +25,8 @@ def call_function(tool_call, working_directory: str, verbose: bool = False) -> d
     function_args = json.loads(tool_call.function.arguments or "{}")
     if verbose:
         print(f" - Calling function: {function_name} ({function_args})")
-    print(f" - calling function: {function_name}")
+    else:
+        print(f" - Calling function: {function_name}")
 
 
 

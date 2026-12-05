@@ -15,9 +15,9 @@ from config import WORKING_DIRECTORY, MODEL, MAX_ITERATIONS
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Chatbot")
-    parser.add_argument("user_prompt", type=str, help="User prompt")
-    parser.add_argument("--verbose", action="store_true", help="Enable verbose output")
+    parser = argparse.ArgumentParser(description="A small AI coding agent that can read, write, and run files in one folder")
+    parser.add_argument("user_prompt", type=str, help="What you want the agent to do")
+    parser.add_argument("--verbose", action="store_true", help="Show tool calls, results, and token usage")
     parser.add_argument("--workdir", default=WORKING_DIRECTORY, help=f"Folder the agent may work in (default: {WORKING_DIRECTORY})")
     parser.add_argument("--model", default=MODEL, help=f"OpenRouter model to use (default: {MODEL})")
     parser.add_argument("--max-iterations", type=int, default=MAX_ITERATIONS, help=f"Maximum agent loop iterations (default: {MAX_ITERATIONS})")
@@ -37,7 +37,7 @@ def main():
 
     api_key = os.environ.get("OPENROUTER_API_KEY")
     if not api_key:
-        raise RuntimeError("Key is none")
+            raise RuntimeError("OPENROUTER_API_KEY is not set. Copy .env.example to .env and add your key.")
 
 
     client = OpenAI(
