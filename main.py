@@ -7,6 +7,7 @@ from prompts import system_prompt
 from call_function import available_functions
 import json
 from call_function import call_function
+from config import WORKING_DIRECTORY
 
 
 
@@ -77,7 +78,7 @@ def main():
                 if tool_call.type != "function":
                     continue
 
-                result_message = call_function(tool_call, args.verbose)
+                result_message = call_function(tool_call, working_directory=WORKING_DIRECTORY, verbose=args.verbose)
 
                 
 
