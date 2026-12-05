@@ -1,7 +1,7 @@
 [project]
 name = "ai-agent"
 version = "0.1.0"
-description = "Add your description here"
+description = "A small command-line AI coding agent built with LLM function calling using OpenRouter's free models (Boot.dev course project)"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
