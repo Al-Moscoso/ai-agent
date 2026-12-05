@@ -15,14 +15,14 @@ The agent can use four tools:
 | `run_python_file` | Runs a Python file with optional arguments and returns the output |
 | `write_file` | Creates or overwrites a file |
 
-The agent works inside the small `calculator` app included in the repo. You can ask it things like "how does the calculator render results?" or "fix the bug in the calculator", and watch it explore the code and test its own changes.
+By default, the agent works inside the small `calculator` app included in the repo. You can ask it things like "how does the calculator render results?" or "fix the bug in the calculator", and watch it explore the code and test its own changes.
 
 ## How it works
 
 1. Your prompt goes to the LLM along with a system prompt and the list of available tools.
 2. The model either answers directly or asks to call one or more tools.
 3. The agent runs those tools, adds the results to the conversation, and sends everything back to the model.
-4. That repeats until the model gives a final answer, or until it hits the limit of 20 iterations.
+4. That repeats until the model gives a final answer, or until it hits the iteration limit (20 by default).
 
 That's the whole idea of an agent loop: the model decides what to do next, and the code does it and reports back.
 
@@ -30,10 +30,10 @@ That's the whole idea of an agent loop: the model decides what to do next, and t
 
 Letting an LLM read, write, and run files is a little scary, so a few limits are built in:
 
-- **Locked to one folder.** Every path is resolved against the `calculator` folder, and anything that tries to escape it (`../`, absolute paths like `/bin`) gets refused.
+- **Locked to one folder.** Every path is resolved against the working folder (`calculator` by default), and anything that tries to escape it (`../`, absolute paths like `/bin`) gets refused.
 - **The model never picks the folder.** The working directory is set by the code on every tool call, not taken from the model's arguments.
 - **Only Python files can run**, and each run times out after 30 seconds.
-- **Limited loop.** The agent stops after 20 iterations, so it can't spin forever.
+- **Limited loop.** The agent stops after a maximum number of iterations (20 by default), so it can't spin forever.
 - **No secrets in the repo.** The API key lives in a `.env` file, which is git-ignored.
 
 ## Setup
@@ -46,13 +46,13 @@ cd ai-agent
 uv sync
 ```
 
-Then create a file named `.env` in the project folder with your [OpenRouter](https://openrouter.ai/) API key:
+Then copy the example settings file and add your [OpenRouter](https://openrouter.ai/) API key to `.env`:
 
-```
-OPENROUTER_API_KEY=your-openrouter-api-key
+```bash
+cp .env.example .env
 ```
 
-The agent uses OpenRouter's free model (`openrouter/free`), so you can try it without paying for anything.
+By default the agent uses OpenRouter's free model (`openrouter/free`), so you can try it without paying for anything.
 
 ## Usage
 
@@ -61,7 +61,16 @@ uv run main.py "what files are in the calculator project?"
 uv run main.py "run the calculator with 3 + 5" --verbose
 ```
 
-`--verbose` shows each tool call, its result, and the token usage for every request.
+Options:
+
+| Flag | What it does |
+|---|---|
+| `--verbose` | Shows each tool call, its result, and token usage |
+| `--workdir PATH` | Folder the agent is allowed to work in (default: `./calculator`) |
+| `--model NAME` | OpenRouter model to use (default: `openrouter/free`) |
+| `--max-iterations N` | Maximum loop iterations (default: 20) |
+
+The defaults live in `config.py` if you want to change them permanently.
 
 ## Tests
 
@@ -82,7 +91,8 @@ Heads up: `test_write_file.py` really does overwrite `calculator/lorem.txt` and 
 main.py             # CLI entry point and the agent loop
 call_function.py    # Maps the model's tool calls to Python functions
 prompts.py          # System prompt
-config.py           # Settings (file read limit)
+config.py           # Default settings (folder, model, iteration limit, file read limit)
+.env.example        # Template for your .env file
 functions/          # The four tools and their schemas
 calculator/         # Sample app the agent works on
 test_*.py           # Test scripts for each tool
@@ -99,8 +109,6 @@ test_*.py           # Test scripts for each tool
 
 A few things I'd like to add:
 
-- Command-line options for the working folder, the model, and the iteration limit (right now they're set in the code)
-- An example `.env` file to make setup easier
 - Turn the test scripts into proper `pytest` tests with assertions
 - Ask for confirmation before writing files or running code
 - Try it on a few different models and compare how well they plan
