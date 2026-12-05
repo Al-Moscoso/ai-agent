@@ -7,7 +7,7 @@ from prompts import system_prompt
 from call_function import available_functions
 import json
 from call_function import call_function
-from config import WORKING_DIRECTORY
+from config import WORKING_DIRECTORY, MODEL, MAX_ITERATIONS
 
 
 
@@ -18,6 +18,9 @@ def main():
     parser = argparse.ArgumentParser(description="Chatbot")
     parser.add_argument("user_prompt", type=str, help="User prompt")
     parser.add_argument("--verbose", action="store_true", help="Enable verbose output")
+    parser.add_argument("--workdir", default=WORKING_DIRECTORY, help=f"Folder the agent may work in (default: {WORKING_DIRECTORY})")
+    parser.add_argument("--model", default=MODEL, help=f"OpenRouter model to use (default: {MODEL})")
+    parser.add_argument("--max-iterations", type=int, default=MAX_ITERATIONS, help=f"Maximum agent loop iterations (default: {MAX_ITERATIONS})")
 
     args = parser.parse_args()
 
@@ -44,10 +47,10 @@ def main():
     )
 
 
-    for _ in range(20):
+    for _ in range(args.max_iterations):
         try:
             response = client.chat.completions.create(
-                model="openrouter/free",
+                model=args.model,
                 messages=messages,
                 tools=available_functions,
                 temperature=0, # temperature=0 means no creativity, temperature=1 means maximum creativity, this helps resolve the problem when asking the agent to run the functions
@@ -78,7 +81,7 @@ def main():
                 if tool_call.type != "function":
                     continue
 
-                result_message = call_function(tool_call, working_directory=WORKING_DIRECTORY, verbose=args.verbose)
+                result_message = call_function(tool_call, working_directory=args.workdir, verbose=args.verbose)
 
                 
 
