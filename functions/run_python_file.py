@@ -1,5 +1,6 @@
 import os
 import subprocess
+import sys
 
 
 schema_run_python_file = {
@@ -64,9 +65,8 @@ def run_python_file(working_directory: str, file_path: str, args: list[str] | No
         
         if not target_file_path.endswith('.py'):
             return f'Error: "{file_path}" is not a Python file'
-
-        command = ["python", target_file_path]
-         
+        
+        command = [sys.executable, target_file_path]
         if args:
             command.extend(args)
         
