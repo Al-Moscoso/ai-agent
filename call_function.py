@@ -44,5 +44,5 @@ def call_function(tool_call, working_directory: str, verbose: bool = False) -> d
     return {
         "role": "tool",
         "tool_call_id": tool_call.id,
-        "content": result,  
+        "content": result,
     }
