@@ -5,13 +5,8 @@ from openai import OpenAI
 import argparse
 from prompts import system_prompt
 from call_function import available_functions
-import json
 from call_function import call_function
 from config import WORKING_DIRECTORY, MODEL, MAX_ITERATIONS
-
-
-
-
 
 
 def main():
@@ -32,12 +27,12 @@ def main():
 
     if args.verbose:
         print(f"User prompt: {args.user_prompt}\n")
-        
+
     load_dotenv()
 
     api_key = os.environ.get("OPENROUTER_API_KEY")
     if not api_key:
-            raise RuntimeError("OPENROUTER_API_KEY is not set. Copy .env.example to .env and add your key.")
+        raise RuntimeError("OPENROUTER_API_KEY is not set. Copy .env.example to .env and add your key.")
 
 
     client = OpenAI(
@@ -53,20 +48,17 @@ def main():
                 model=args.model,
                 messages=messages,
                 tools=available_functions,
-                temperature=0, # temperature=0 means no creativity, temperature=1 means maximum creativity, this helps resolve the problem when asking the agent to run the functions
+                # temperature=0 keeps answers consistent, which makes tool calling more reliable
+                temperature=0,
 
             )
 
             if not response.usage:
                 raise RuntimeError("API response appears to be malformed")
 
-            # Here
-
-
             if args.verbose:
                 print("Prompt tokens:", response.usage.prompt_tokens)
                 print("Response tokens:", response.usage.completion_tokens)
-                # print(f"-> {result_message['content']}")
 
             message = response.choices[0].message
             messages.append(message)
@@ -83,7 +75,7 @@ def main():
 
                 result_message = call_function(tool_call, working_directory=args.workdir, verbose=args.verbose)
 
-                
+
 
                 if not result_message['content']:
                     raise Exception("No content in result message")
@@ -95,7 +87,7 @@ def main():
 
         except Exception as e:
             print(f"Error: {e}")
-    
+
     print("reached maximum number of iterations")
     sys.exit(1)
 

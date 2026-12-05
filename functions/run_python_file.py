@@ -28,29 +28,6 @@ schema_run_python_file = {
     },
 }
 
-# schema_run_python_file = {
-#     "type": "function",
-#     "function": {
-#         "name": "run_python_file",
-#         "description": "Executes a specified Python file within the working directory and returns its output",
-#         "parameters": {
-#             "type": "object",
-#             "properties": {
-#                 "file_path": {
-#                     "type": "string",
-#                     "description": "Path to the Python file to run, relative to the working directory",
-#                 },
-#                 "args": {
-#                     "type": "array",
-#                     "items": {"type": "string"},
-#                     "description": "Optional list of arguments to pass to the Python script",
-#                 },
-#             },
-#             "required": ["file_path"],
-#         },
-#     },
-# }
-
 def run_python_file(working_directory: str, file_path: str, args: list[str] | None = None) -> str:
 
     try:
@@ -69,20 +46,6 @@ def run_python_file(working_directory: str, file_path: str, args: list[str] | No
         command = [sys.executable, target_file_path]
         if args:
             command.extend(args)
-        
-
-        #completed = subprocess.run(command, capture_output=True, cwd=abs_working_dir, text=True, timeout=30  )
-        
-        
-        #if completed.returncode != 0:
-            #return "Process exited with code X"
-        #if not completed.stdout and not completed.stderr:
-            #return "No output produced"
-        
-        #if completed.stdout:
-            #return f"STDOUT:{completed.stdout}"
-        #if completed.stderr:
-            #return f"STDERR:{completed.stderr}"
 
         result = subprocess.run(
             command,
@@ -103,17 +66,8 @@ def run_python_file(working_directory: str, file_path: str, args: list[str] | No
             output.append(f"STDERR:\n{result.stderr}")
         return "\n".join(output)
 
-
-
     except Exception as e:
         return f"Error: executing Python file: {e}"
-
-
-
-
-
-# result = run_python_file("calculator", "main.py")
-# print("Here is the info about: ", result)
 
 
 

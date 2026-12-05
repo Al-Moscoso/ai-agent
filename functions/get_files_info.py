@@ -25,15 +25,9 @@ def get_files_info(working_directory: str, directory: str = ".") -> str:
             return f'Error: Cannot list "{directory}" as it is outside the permitted working directory'
         if not os.path.isdir(target_dir):
             return f'Error: "{directory}" is not a directory'
-        #print(target_dir)
-        #return f'Success: "{directory}" is within the working directory'
-        #result = ""
+
         files_info: list[str] = []
-#        print(type(target_dir))
-        #for l in os.listdir(target_dir):
-            #result += f"- {l}: file_size={os.path.getsize(f'{target_dir}/{l}')} bytes, is_dir={os.path.isdir(f'{target_dir}/{l}')}\n"
-            #print(result)
-        #return result
+
         for filename in os.listdir(target_dir):
             filepath = os.path.join(target_dir, filename)
             is_dir = os.path.isdir(filepath)
@@ -42,8 +36,3 @@ def get_files_info(working_directory: str, directory: str = ".") -> str:
         return "\n".join(files_info)
     except Exception as e:
         return f"Error: {e}"
-
-#r = get_files_info("calculator", "pkg")
-#print(r)
-
-
